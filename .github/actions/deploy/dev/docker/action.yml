@@ -96,6 +96,9 @@ runs:
         # 5. Copiar el archivo .env_file a la instancia (StrictHostKeyChecking=no para evitar el prompt de confirmacion o verificacion del host)
         scp -o StrictHostKeyChecking=no -i ${{ inputs.directory_pem }}/aws-key.pem ${{ inputs.working-directory }}/${{ inputs.env_file }} ubuntu@${{ inputs.host_target }}:${{ inputs.directory_image }}/$CARPETA/
 
+        # 5.1 Copiar el archivo .env_file a la carpeta target (StrictHostKeyChecking=no para evitar el prompt de confirmacion o verificacion del host)
+        scp -o StrictHostKeyChecking=no -i ${{ inputs.directory_pem }}/aws-key.pem ${{ inputs.working-directory }}/${{ inputs.env_file }} ubuntu@${{ inputs.host_target }}:${{ inputs.directory_target }}/
+
         # 6. Validar y copiar archivos adicional si existe el archivo de configuración
         if [ -n "${{ inputs.deploy_config_file }}" ]; then
           echo "Leyendo configuración desde ${{ inputs.deploy_config_file }}..."
